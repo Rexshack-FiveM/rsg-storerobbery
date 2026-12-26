@@ -73,10 +73,20 @@ local function police()
     end
     return list
 end
+-- What the security cameras of rsg-cctv make of the alarm: nil (no cameras, or no rsg-cctv), true (they saw it) or false (they are dark, and
+-- the police already got a vague warning instead of this one).
+local function cameras(site, people)
+    if GetResourceState('rsg-cctv') ~= 'started' then return nil end
+    local ok, res = pcall(function() return exports['rsg-cctv']:Alarm(site, people, 'robbery') end)
+    if ok then return res end
+end
 local function alarm(i, r)
     if r.alarmed then return end
     r.alarmed = true
     if not Config.PoliceAlert then return end
+    local people = {}
+    for src in pairs(r.seen or {}) do people[#people + 1] = src end
+    if cameras('store:' .. i, people) == false then return end
     core:NotifyJob(Config.PoliceJob, { description = L('police_alert', Config.Stores[i].name), type = 'warn', icon = 'shield' })
     if Config.PoliceBlip then for _, src in ipairs(police()) do TriggerClientEvent('rsg-storerobbery:client:alarm', src, i) end end
 end

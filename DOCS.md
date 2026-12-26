@@ -79,5 +79,8 @@ None. Nothing to import. Robberies and cooldowns are not kept after a restart.
 Uses the shared webhook system of rsg-core, channel `storerobbery`. Set `set rsg_webhook_storerobbery "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Events: `start`, `paid`, `lost`, `admin` (`Config.LogStart`, `LogPaid`, `LogLost`, `LogAdmin`). Use `/webhooktest storerobbery` to check it.
 
+## 1.1.0: security cameras
+With rsg-cctv running, the camera of the store decides what the police hear. When it works, they also get a description: how many people it saw and how many had their face covered, with the details in the tablet. When it was shot or the power was cut, they only hear which part of the map it is, without the exact store, the blip or a description. Without rsg-cctv nothing changes.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
