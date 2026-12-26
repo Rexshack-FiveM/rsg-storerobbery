@@ -253,6 +253,7 @@ local function pay(src)
     local sum = math.floor(Economy.Price('fare', run.value))
     if sum <= 0 or not core:AddMoney(src, Config.PayTo, sum, 'crime:storerobbery') then return notify(src, 'err_generic', 'error') end
     notify(src, 'paid', 'success', 'money', sum)
+    TriggerEvent('rsg-storerobbery:server:paid', src, run.store, sum) -- rsg-getaway pays whoever drove them
     reputation(src)
     log(Config.LogPaid, 'paid', src, 'Store robbed', 'success', { storeField(run.store), { name = 'Paid', value = '$' .. sum } })
 end

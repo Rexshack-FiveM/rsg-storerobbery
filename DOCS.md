@@ -82,5 +82,8 @@ Events: `start`, `paid`, `lost`, `admin` (`Config.LogStart`, `LogPaid`, `LogLost
 ## 1.1.0: security cameras
 With rsg-cctv running, the camera of the store decides what the police hear. When it works, they also get a description: how many people it saw and how many had their face covered, with the details in the tablet. When it was shot or the power was cut, they only hear which part of the map it is, without the exact store, the blip or a description. Without rsg-cctv nothing changes.
 
+## 1.2.0: getaway drivers
+With rsg-getaway running, another player who drives the car in which the robber gets away earns a cut on top. The robber loses nothing. For other resources: the server event `rsg-storerobbery:server:paid (src, store, amount)` follows every paid robbery.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store
